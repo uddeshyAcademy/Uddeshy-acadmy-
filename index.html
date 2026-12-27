@@ -1,1 +1,77 @@
-
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uddeshya Academy</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f4f7ff;color:#172554}
+header{background:#10245a;color:white;padding:20px}
+.logo{font-size:25px;font-weight:bold}
+.logo span{color:#ffc857}
+nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px}
+nav a{color:white;text-decoration:none}
+.hero{background:linear-gradient(135deg,#10245a,#2563eb);color:white;text-align:center;padding:60px 15px}
+.hero h1{font-size:30px;margin-bottom:18px}
+.hero p{line-height:1.8}
+.btn{display:inline-block;background:#ffc857;color:#10245a;padding:13px 24px;border-radius:8px;text-decoration:none;margin-top:20px;font-weight:bold}
+section{padding:35px 15px}
+.heading{text-align:center;margin-bottom:25px;font-size:25px}
+.classes,.features{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card,.feature{background:white;padding:23px 10px;text-align:center;border-radius:12px;box-shadow:0 3px 12px #0001}
+.card h3{color:#2563eb;margin-bottom:10px}
+.card p,.feature p{font-size:13px;color:#64748b}
+.about{background:#e5edff;text-align:center;line-height:1.9}
+footer{background:#10245a;color:white;text-align:center;padding:30px;line-height:2}
+@media(min-width:700px){.classes,.features{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🎓 Uddeshya <span>Academy</span></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#classes">Classes</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+<div class="hero" id="home">
+<h1>Welcome to Uddeshya Academy</h1>
+<p>शिक्षा सबका अधिकार है।</p>
+<p>सभी विद्यार्थियों के लिए Free Courses, Notes और PDFs!</p>
+<a class="btn" href="#classes">अपनी कक्षा चुनें</a>
+</div>
+<section id="classes">
+<h2 class="heading">📚 हमारी कक्षाएँ</h2>
+<div class="classes">
+<div class="card"><h3>Class 7</h3><p>Free Study Material</p></div>
+<div class="card"><h3>Class 8</h3><p>Free Study Material</p></div>
+<div class="card"><h3>Class 9</h3><p>Free Study Material</p></div>
+<div class="card"><h3>Class 10</h3><p>Free Study Material</p></div>
+<div class="card"><h3>Class 11</h3><p>Free Study Material</p></div>
+<div class="card"><h3>Class 12</h3><p>Free Study Material</p></div>
+<div class="card"><h3>BA</h3><p>Free Study Material</p></div>
+</div>
+</section>
+<section class="about" id="about">
+<h2 class="heading">हमारा उद्देश्य</h2>
+<p>Uddeshya Academy का उद्देश्य हर विद्यार्थी तक मुफ्त शिक्षा पहुँचाना है। यहाँ Courses, Notes और PDFs बिल्कुल Free उपलब्ध कराने का लक्ष्य है।</p>
+</section>
+<section>
+<h2 class="heading">हमारी सुविधाएँ</h2>
+<div class="features">
+<div class="feature">📖<h3>Free Notes</h3><p>मुफ्त नोट्स</p></div>
+<div class="feature">📄<h3>PDF Download</h3><p>मुफ्त PDF</p></div>
+<div class="feature">🎓<h3>All Classes</h3><p>कक्षा 7 से BA तक</p></div>
+<div class="feature">📱<h3>Mobile Friendly</h3><p>मोबाइल पर पढ़ाई</p></div>
+</div>
+</section>
+<footer id="contact">
+<h2>🎓 Uddeshya Academy</h2>
+<p>मुफ्त शिक्षा, सबके लिए शिक्षा।</p>
+<p>© 2026 Uddeshya Academy</p>
+</footer>
+</body>
+</html>
