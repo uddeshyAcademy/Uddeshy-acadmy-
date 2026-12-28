@@ -40,7 +40,7 @@ async function upload(){
  msg.textContent="Upload ho raha hai, ruko...";
  const buf=await f.arrayBuffer();let bin="";
  new Uint8Array(buf).forEach(b=>bin+=String.fromCharCode(b));
- const path="notes/"+Date.now()+"_"+f.name.replaceAll(" ","_");
+ const path="notes/"+document.getElementById('type').value+"__"+(document.getElementById('cls').value.trim().replaceAll(" ","-")||"Sab")+"__"+encodeURIComponent(document.getElementById('title').value.trim().replaceAll(" ","-")||"File")+"__"+Date.now()+"."+f.name.split(".").pop();
  const r=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+path,{
   method:"PUT",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},
   body:JSON.stringify({message:"Add "+f.name,content:btoa(bin)})});
