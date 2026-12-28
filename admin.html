@@ -48,3 +48,6 @@ async function upload(){
  else{msg.textContent="❌ Nahi hua, Token check karo.";}
 }
 </script></body></html>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script>document.body.style.display='none';firebase.initializeApp({apiKey:"AIzaSyDLhEj4JCLRXH8bUxs5hiYMqnQu9DHDaFw",authDomain:"uddeshy-acadmy.firebaseapp.com",projectId:"uddeshy-acadmy"});firebase.auth().onAuthStateChanged(function(u){if(u&&u.email=='adarshpandey15559@gmail.com'){document.body.style.display='block';document.getElementById('loginBox').style.display='none';document.getElementById('panel').style.display='block';}else{location.href='login.html';}});</script>
+<script>setInterval(function(){if(document.body.style.display=='block'){document.getElementById('login').style.display='none';document.getElementById('panel').style.display='block';}},500);</script>
