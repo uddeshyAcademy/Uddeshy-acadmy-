@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Login - Uddeshya Academy</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f6fb;margin:0;padding:20px}
+.box{max-width:420px;margin:30px auto;background:#fff;padding:25px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+h1{text-align:center;color:#1a237e;font-size:24px}
+p{text-align:center;color:#555}
+input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}
+button{width:100%;padding:14px;margin:10px 0;background:#1a237e;color:#fff;border:none;border-radius:10px;font-size:17px;cursor:pointer}
+button.gray{background:#eee;color:#1a237e}
+.msg{text-align:center;font-weight:bold;margin:10px 0}
+.ok{color:green}.err{color:red}
+a{color:#1a237e;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🎓 Uddeshya Academy</h1>
+<p>पढ़ेगा भारत, बढ़ेगा भारत!</p>
+<div id="msg" class="msg"></div>
+<div id="authBox">
+<div id="regFields">
+<input id="name" placeholder="Student ka pura naam">
+<select id="cls">
+<option value="">Apni Class chuno</option>
+<option>Class 7</option><option>Class 8</option>
+<option>Class 9</option><option>Class 10</option>
+<option>Class 11</option><option>Class 12</option>
+<option>BA</option>
+</select>
+</div>
+<input id="email" type="email" placeholder="Email">
+<input id="pass" type="password" placeholder="Password (kam se kam 6 akshar)">
+<button id="mainBtn" onclick="doAuth()">Naya Account Banao</button>
+<button class="gray" onclick="toggleMode()" id="toggleBtn">Pehle se account hai? Login karo</button>
+<p><a onclick="resetPass()">Password bhool gaye?</a></p>
+</div>
+<div id="dashBox" style="display:none">
+<h2 id="welcome" style="text-align:center"></h2>
+<p id="myClass"></p>
+<button onclick="location.href='index.html'">🏠 Home Page par jao</button>
+<button class="gray" onclick="logout()">Logout</button>
+</div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({
+  apiKey: "AIzaSyDLhEj4JCLRXH8bUxs5hiYMqnQu9DHDaFw",
+  authDomain: "uddeshy-acadmy.firebaseapp.com",
+  projectId: "uddeshy-acadmy",
+  storageBucket: "uddeshy-acadmy.firebasestorage.app",
+  messagingSenderId: "215794787672",
+  appId: "1:215794787672:web:e4f7d0b0580b421aa8b12d"
+});
+const auth = firebase.auth();
+const db = firebase.firestore();
+let isLogin = false;
+function showMsg(t, ok){
+  const m = document.getElementById('msg');
+  m.textContent = t;
+  m.className = 'msg ' + (ok ? 'ok' : 'err');
+}
+function toggleMode(){
+  isLogin = !isLogin;
+  document.getElementById('regFields').style.display = isLogin ? 'none' : 'block';
+  document.getElementById('mainBtn').textContent = isLogin ? 'Login Karo' : 'Naya Account Banao';
+  document.getElementById('toggleBtn').textContent = isLogin ? 'Naya account banana hai?' : 'Pehle se account hai? Login karo';
+  showMsg('', true);
+}
+async function doAuth(){
+  const email = document.getElementById('email').value.trim();
+  const pass = document.getElementById('pass').value;
+  try{
+    if(isLogin){
+      await auth.signInWithEmailAndPassword(email, pass);
+    } else {
+      const name = document.getElementById('name').value.trim();
+      const cls = document.getElementById('cls').value;
+      if(!name || !cls){ showMsg('Naam aur Class zarur bharo', false); return; }
+      const res = await auth.createUserWithEmailAndPassword(email, pass);
+      await db.collection('users').doc(res.user.uid).set({
+        name: name, class: cls, email: email,
+        role: 'student',
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    }
+  }catch(e){ showMsg('Galti: ' + e.message, false); }
+}
+async function resetPass(){
+  const email = document.getElementById('email').value.trim();
+  if(!email){ showMsg('Pehle apna Email likho', false); return; }
+  try{
+    await auth.sendPasswordResetEmail(email);
+    showMsg('Password badalne ka link email par bhej diya hai', true);
+  }catch(e){ showMsg('Galti: ' + e.message, false); }
+}
+function logout(){ auth.signOut(); }
+auth.onAuthStateChanged(async user => {
+  if(user){
+    document.getElementById('authBox').style.display = 'none';
+    document.getElementById('dashBox').style.display = 'block';
+    const doc = await db.collection('users').doc(user.uid).get();
+    if(doc.exists){
+      document.getElementById('welcome').textContent = 'Namaste, ' + doc.data().name + ' 🙏';
+      document.getElementById('myClass').textContent = 'Tumhari Class: ' + doc.data().class;
+    } else {
+      document.getElementById('welcome').textContent = 'Namaste 🙏';
+      document.getElementById('myClass').textContent = user.email;
+    }
+  } else {
+    document.getElementById('authBox').style.display = 'block';
+    document.getElementById('dashBox').style.display = 'none';
+  }
+});
+</script>
+</body>
+</html>
