@@ -124,5 +124,5 @@ onAuthStateChanged(auth, (user) => {
 });
   onAuthStateChanged(auth,(user)=>{document.getElementById("classes").style.display=user?"block":"none";});
 </script>
-</body>
+<script>document.querySelectorAll('.card').forEach(c=>{if(c.textContent.includes('Class 12')){c.style.cursor='pointer';c.onclick=()=>location.href='class12-civics-ch1.html';c.querySelector('p').textContent='Civics Notes - Chapter 1';}});</script></body>
 </html>
