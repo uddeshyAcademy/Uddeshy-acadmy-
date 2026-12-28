@@ -122,6 +122,7 @@ onAuthStateChanged(auth, (user) => {
   document.getElementById("logoutBtn").style.display = user ? "inline-block" : "none";
   if(user) msg.textContent = "Welcome " + user.email;
 });
+  onAuthStateChanged(auth,(user)=>{document.getElementById("classes").style.display=user?"block":"none";});
 </script>
 </body>
 </html>
