@@ -95,5 +95,33 @@ footer{background:#10245a;color:white;text-align:center;padding:30px;line-height
   const app = initializeApp(firebaseConfig);
   const analytics = getAnalytics(app);
 </script>
+  <div id="loginBox" style="background:#1e293b;padding:20px;margin:20px;border-radius:10px;text-align:center">
+<h2>Student Login / Sign Up</h2>
+<input id="email" type="email" placeholder="Email likho" style="padding:10px;width:80%;margin:5px;border-radius:5px"><br>
+<input id="password" type="password" placeholder="Password likho" style="padding:10px;width:80%;margin:5px;border-radius:5px"><br>
+<button id="signupBtn" style="padding:10px 20px;margin:5px">Sign Up</button>
+<button id="loginBtn" style="padding:10px 20px;margin:5px">Login</button>
+<button id="logoutBtn" style="padding:10px 20px;margin:5px;display:none">Logout</button>
+<p id="msg"></p>
+</div>
+<script type="module">
+import { getApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+const auth = getAuth(getApp());
+const msg = document.getElementById("msg");
+document.getElementById("signupBtn").onclick = async () => {
+  try { await createUserWithEmailAndPassword(auth, email.value, password.value); msg.textContent = "Account ban gaya!"; }
+  catch(e){ msg.textContent = e.message; }
+};
+document.getElementById("loginBtn").onclick = async () => {
+  try { await signInWithEmailAndPassword(auth, email.value, password.value); msg.textContent = "Login ho gaya!"; }
+  catch(e){ msg.textContent = e.message; }
+};
+document.getElementById("logoutBtn").onclick = () => signOut(auth);
+onAuthStateChanged(auth, (user) => {
+  document.getElementById("logoutBtn").style.display = user ? "inline-block" : "none";
+  if(user) msg.textContent = "Welcome " + user.email;
+});
+</script>
 </body>
 </html>
