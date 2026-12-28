@@ -58,6 +58,23 @@ body{display:flex;flex-direction:column}header{order:-2}#loginBox{order:-1}</sty
 <div class="card"><h3>BA</h3><p>Free Study Material</p></div>
 </div>
 </section>
+  <section id="pdfs"><h2 class="heading">📚 Notes, Test aur PYQ</h2><div id="pdfList" style="display:grid;gap:12px;max-width:700px;margin:auto"></div></section>
+<script>
+fetch("https://api.github.com/repos/uddeshyAcademy/Uddeshy-acadmy-/git/trees/main?recursive=1").then(r=>r.json()).then(d=>{
+let box=document.getElementById("pdfList");
+let files=d.tree.filter(f=>f.type=="blob"&&f.path.startsWith("notes/"));
+if(!files.length)box.innerHTML="<p style='text-align:center'>Abhi koi PDF nahi hai</p>";
+files.forEach(f=>{
+let name=f.path.split("/").pop();
+let a=document.createElement("a");
+a.href=f.path.split("/").map(encodeURIComponent).join("/");
+a.target="_blank";
+a.textContent="📄 "+name;
+a.style="background:white;padding:16px;border-radius:12px;color:#10245a;text-decoration:none;font-weight:bold;box-shadow:0 3px 12px #0001;word-break:break-all";
+box.appendChild(a);
+});
+}).catch(e=>{document.getElementById("pdfList").innerHTML="List load nahi hui, page refresh karo";});
+</script>
 <section class="about" id="about">
 <h2 class="heading">हमारा उद्देश्य</h2>
 <p>Uddeshya Academy का उद्देश्य हर विद्यार्थी तक मुफ्त शिक्षा पहुँचाना है। यहाँ Courses, Notes और PDFs बिल्कुल Free उपलब्ध कराने का लक्ष्य है।</p>
