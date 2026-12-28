@@ -65,7 +65,7 @@ let box=document.getElementById("pdfList");
 let files=d.tree.filter(f=>f.type=="blob"&&f.path.startsWith("notes/"));
 if(!files.length)box.innerHTML="<p style='text-align:center'>Abhi koi PDF nahi hai</p>";
 files.forEach(f=>{
-let name=f.path.split("/").pop();
+let p=f.path.split("/").pop().split("__");let name=p.length>3?decodeURIComponent(p[2]).replaceAll("-"," ")+" ("+p[0]+" - "+p[1].replaceAll("-"," ")+")":f.path.split("/").pop();
 let a=document.createElement("a");
 a.href=f.path.split("/").map(encodeURIComponent).join("/");
 a.target="_blank";
