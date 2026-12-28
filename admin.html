@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin - Uddeshya Academy</title>
+<style>
+body{font-family:Arial;background:#0f172a;color:#fff;margin:0;padding:20px}
+.box{max-width:480px;margin:auto;background:#1e293b;padding:20px;border-radius:16px}
+h2{text-align:center}input,select,button{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:0;font-size:16px;box-sizing:border-box}
+button{background:#f59e0b;font-weight:bold}
+#panel{display:none}#msg{text-align:center;color:#fbbf24}
+</style></head><body><div class="box">
+<h2>🔐 Admin Login</h2>
+<div id="login">
+<input type="password" id="pass" placeholder="Password dalo">
+<button onclick="login()">Login Karo</button></div>
+<div id="panel">
+<h2>Add Notes / Test / Class</h2>
+<select id="type"><option>Notes</option><option>Test</option><option>Class</option></select>
+<input id="cls" placeholder="Class likho, jaise Class 10">
+<input id="title" placeholder="Naam likho, jaise Maths Chapter 1">
+<input type="file" id="file">
+<input id="token" placeholder="Ek baar wala GitHub Token yaha dalo">
+<button onclick="upload()">➕ Add Karo</button>
+<p id="msg"></p></div></div>
+<script>
+const OWNER="uddeshyAcademy",REPO="Uddeshy-acadmy-";
+function login(){
+ if(document.getElementById('pass').value==="uddeshya123"){
+  document.getElementById('login').style.display='none';
+  document.getElementById('panel').style.display='block';
+  document.getElementById('token').value=localStorage.getItem('ghtoken')||'';
+ }else alert("Galat password hai");
+}
+async function upload(){
+ const msg=document.getElementById('msg');
+ const f=document.getElementById('file').files[0];
+ const token=document.getElementById('token').value.trim();
+ if(!f||!token){msg.textContent="File aur Token dono dalo";return;}
+ localStorage.setItem('ghtoken',token);
+ msg.textContent="Upload ho raha hai, ruko...";
+ const buf=await f.arrayBuffer();let bin="";
+ new Uint8Array(buf).forEach(b=>bin+=String.fromCharCode(b));
+ const path="notes/"+Date.now()+"_"+f.name.replaceAll(" ","_");
+ const r=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+path,{
+  method:"PUT",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},
+  body:JSON.stringify({message:"Add "+f.name,content:btoa(bin)})});
+ if(r.ok){msg.textContent="✅ Ho gaya! Notes website par jud gaya.";}
+ else{msg.textContent="❌ Nahi hua, Token check karo.";}
+}
+</script></body></html>
