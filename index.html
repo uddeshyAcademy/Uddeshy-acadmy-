@@ -251,3 +251,35 @@ async function pickSubject(x){
   flow.scrollIntoView();
 }
 </script>
+<script>
+async function pickSubject(x){
+  const flow=document.getElementById('flow');
+  flow.style.display='block';
+  flow.innerHTML='<h2>'+selClass+' - '+x+'</h2><p>Notes load ho raha hai...</p>';
+  const classNum=(String(selClass).match(/\d+/)||[''])[0];
+  const subject=String(x).toLowerCase();
+  try{
+    const r=await fetch('https://api.github.com/repos/uddeshyacademy/Uddeshy-acadmy-/git/trees/main?recursive=1');
+    const d=await r.json();
+    const files=(d.tree||[]).filter(f=>f.path.startsWith('notes/')&&/\.(pdf|png|jpg|jpeg|webp)$/i.test(f.path)).filter(f=>{
+      const p=f.path.split('/').pop().split('__');
+      const fileClass=(p[1]||'').replace(/\D/g,'');
+      const title=decodeURIComponent(p[2]||f.path).replaceAll('-',' ').toLowerCase();
+      return fileClass===classNum && title.includes(subject);
+    });
+    if(!files.length){
+      flow.innerHTML='<h2>'+selClass+' - '+x+'</h2><p>Is subject ke notes abhi nahi aaye hain.</p><button class="btn" onclick="pickClass(selClass)">← Wapas</button>';
+      return;
+    }
+    flow.innerHTML='<h2>'+selClass+' - '+x+'</h2>'+files.map(f=>{
+      const p=f.path.split('/').pop().split('__');
+      const name=decodeURIComponent(p[2]||'Notes').replace(/\.(pdf|png|jpg|jpeg|webp)$/i,'').replaceAll('-',' ');
+      const url='https://raw.githubusercontent.com/uddeshyacademy/Uddeshy-acadmy-/main/'+f.path.split('/').map(encodeURIComponent).join('/');
+      return '<div class="card"><b>📄 '+name+'</b><br><a href="'+url+'" target="_blank">Notes Kholo / Download</a></div>';
+    }).join('')+'<button class="btn" onclick="pickClass(selClass)">← Wapas</button>';
+  }catch(e){
+    flow.innerHTML='<p>Notes load nahi hua, internet check karo.</p>';
+  }
+  flow.scrollIntoView();
+}
+</script>
