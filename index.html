@@ -211,3 +211,6 @@ if(m)c.onclick=()=>pickClass(m[0]);
 <script>
 document.querySelectorAll('.card').forEach(c=>{if(c.textContent.includes('Class 11')){c.style.cursor='pointer';c.onclick=()=>location.href='class11.html';}});
 </script>
+<script>
+document.querySelectorAll('.card').forEach(c=>{if(c.textContent.includes('Class 11'))c.addEventListener('click',()=>location.href='class11.html',true);});
+</script>
