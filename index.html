@@ -201,3 +201,10 @@ if(a)a.addEventListener("click",e=>{e.preventDefault();pickClass(m[0]);},true);
 alert("Naya code chal gaya");
 document.querySelectorAll(".card").forEach(c=>{c.onclick=null;});
 </script>
+
+  <script>
+document.querySelectorAll(".card").forEach(c=>{
+let m=c.textContent.match(/Class (7|8|9|10|11|12)|BA/);
+if(m)c.onclick=()=>pickClass(m[0]);
+});
+</script>
