@@ -150,3 +150,37 @@ onAuthStateChanged(auth, (user) => {
 <!--<a href="https://wa.me/919005349421?text=Hello%20Sir,%20mujhe%20padhai%20ke%20baare%20me%20puchna%20hai" target="_blank" style="position:fixed;bottom:20px;right:20px;background:#25D366;color:white;padding:14px 20px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 4px 10px rgba(0,0,0,0.3);z-index:9999">💬 WhatsApp</a>
 
   <script>document.getElementById("loginBox").innerHTML='<iframe src="login.html" style="width:100%;height:720px;border:0;border-radius:12px;background:white"></iframe>';</script>
+  <div id="flow" style="display:none;padding:20px;text-align:center"></div>
+<script>
+let selClass="",selStream="",selSubject="";
+const subMap={
+normal:["Hindi","English","Maths","Science","Social Science","Sanskrit"],
+Arts:["Hindi","English","History","Political Science","Geography","Sociology","Economics"],
+Maths:["Hindi","English","Maths","Physics","Chemistry"],
+Science:["Physics","Chemistry","Maths","Biology","English"],
+BA:["Hindi","English","History","Political Science","Geography","Sociology","Economics"]
+};
+function btn(t,fn){return `<button onclick="${fn}" style="display:block;width:90%;max-width:400px;margin:10px auto;padding:16px;font-size:18px;border:0;border-radius:12px;background:#10245a;color:white">${t}</button>`}
+function showFlow(html){let f=document.getElementById("flow");f.style.display="block";f.innerHTML=html;f.scrollIntoView()}
+function pickClass(c){
+selClass=c;selStream="";selSubject="";
+if(c=="Class 11"||c=="Class 12"){
+showFlow(`<h2>${c}: Stream Chuno</h2>`+["Arts","Maths","Science"].map(s=>btn(s,`pickStream('${s}')`)).join(""));
+}else pickStream(c=="BA"?"BA":"normal");
+}
+function pickStream(s){
+selStream=s;
+showFlow(`<h2>${selClass} ${s=="normal"?"":s}: Subject Chuno</h2>`+subMap[s].map(x=>btn(x,`pickSubject('${x}')`)).join("")+btn("⬅ Wapas",`pickClass('${selClass}')`));
+}
+function pickSubject(x){
+selSubject=x;
+showFlow(`<h2>${selClass} → ${selStream=="normal"?"":selStream+" → "}${x}</h2>
+<p>Chapter, Video, PDF Notes aur Test yahan aayenge.</p>
+<p><b>1 tarikh se dalna shuru hoga.</b></p>`+btn("⬅ Subject Wapas",`pickStream('${selStream}')`));
+}
+document.querySelectorAll(".card").forEach(c=>{
+let t=c.innerText;
+let m=t.match(/Class (7|8|9|10|11|12)|BA/);
+if(m){c.style.cursor="pointer";c.onclick=()=>pickClass(m[0]);}
+});
+</script>
