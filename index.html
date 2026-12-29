@@ -184,3 +184,15 @@ let m=t.match(/Class (7|8|9|10|11|12)|BA/);
 if(m){c.style.cursor="pointer";c.onclick=()=>pickClass(m[0]);}
 });
 </script>
+
+  <script>
+document.querySelectorAll(".card").forEach(c=>{
+let m=c.innerText.match(/Class (7|8|9|10|11|12)|BA/);
+if(!m)return;
+c.addEventListener("click",e=>{
+e.preventDefault();e.stopPropagation();pickClass(m[0]);
+},true);
+let a=c.closest("a");
+if(a)a.addEventListener("click",e=>{e.preventDefault();pickClass(m[0]);},true);
+});
+</script>
