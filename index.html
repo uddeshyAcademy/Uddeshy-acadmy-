@@ -208,3 +208,6 @@ let m=c.textContent.match(/Class (7|8|9|10|11|12)|BA/);
 if(m)c.onclick=()=>pickClass(m[0]);
 });
 </script>
+<script>
+document.querySelectorAll('.card').forEach(c=>{if(c.textContent.includes('Class 11')){c.style.cursor='pointer';c.onclick=()=>location.href='class11.html';}});
+</script>
