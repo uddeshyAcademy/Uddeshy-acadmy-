@@ -214,3 +214,6 @@ document.querySelectorAll('.card').forEach(c=>{if(c.textContent.includes('Class 
 <script>
 document.querySelectorAll('.card').forEach(c=>{if(c.textContent.includes('Class 11'))c.addEventListener('click',()=>location.href='class11.html',true);});
 </script>
+<script>
+document.addEventListener('click',e=>{let c=e.target.closest('.card');if(c&&c.textContent.includes('Class 11')){e.preventDefault();e.stopPropagation();location.href='class11.html';}},true);
+</script>
