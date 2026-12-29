@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class 12 - Uddeshy Academy</title>
+<style>
+body{font-family:sans-serif;background:#0f172a;color:#fff;text-align:center;padding:20px}
+h1{color:#facc15}
+button{display:block;width:90%;max-width:400px;margin:12px auto;padding:16px;font-size:18px;border:0;border-radius:12px;background:#1e293b;color:#fff;cursor:pointer}
+button:active{background:#facc15;color:#000}
+</style>
+</head>
+<body>
+<div id="box"></div>
+<script>
+const subMap={
+Arts:["Hindi","English","Political Science","History","Geography","Sociology","Economics"],
+Maths:["Hindi","English","Maths","Physics","Chemistry"],
+Science:["Hindi","English","Physics","Chemistry","Biology"]
+};
+let stream="";
+function btn(t,fn){return `<button onclick="${fn}">${t}</button>`}
+function show(h){document.getElementById("box").innerHTML=h}
+function home(){
+show("<h1>Class 12</h1><h2>Stream Chuno</h2>"
++btn("🎨 Arts","pick('Arts')")
++btn("🔢 Maths","pick('Maths')")
++btn("🔬 Science","pick('Science')")
++btn("← Home","location.href='index.html'"));
+}
+function pick(s){
+stream=s;
+show(`<h1>Class 12 ${s}</h1><h2>Subject Chuno</h2>`
++subMap[s].map(x=>btn(x,`subject('${x}')`)).join("")
++btn("← Wapas","home()"));
+}
+function subject(x){
+let extra="";
+if(x==="Political Science"){
+extra=btn("📖 Chapter 1: Cold War Era","location.href='class12-civics-ch1.html'");
+}
+show(`<h1>${x}</h1><p>Class 12 ${stream} ke ${x} notes jald aa rahe hain.</p>`
++extra+btn("← Wapas",`pick('${stream}')`));
+}
+home();
+</script>
+</body>
+</html>
